@@ -1,0 +1,23 @@
+{
+  "boundary_sha256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+  "grid": "global 2.0x2.5, centered at 180, half-size polar cells",
+  "rule": "Russian cell centers from 60 E eastward across the dateline",
+  "zero_cells": 467,
+  "JJAS_2019": [
+    {
+      "source": "/cluster/work/climate/GEOS-Chem/ExtData/HEMCO/FINN/v2025-06/modisviirs/2019/emissions-finnv2.5modvrs_CO_bb_surface_daily_20190101-20191231_0.1x0.1.nc",
+      "percent_russian_flux_removed": 97.69838532129845,
+      "percent_removed_flux_outside_russia": 0.11357207870354513
+    },
+    {
+      "source": "/cluster/work/climate/GEOS-Chem/ExtData/HEMCO/FINN/v2025-06/modisviirs/2019/emissions-finnv2.5modvrs_OC_bb_surface_daily_20190101-20191231_0.1x0.1.nc",
+      "percent_russian_flux_removed": 98.5066335526275,
+      "percent_removed_flux_outside_russia": 0.07807102648140644
+    },
+    {
+      "source": "/cluster/work/climate/GEOS-Chem/ExtData/HEMCO/FINN/v2025-06/modisviirs/2019/emissions-finnv2.5modvrs_BC_bb_surface_daily_20190101-20191231_0.1x0.1.nc",
+      "percent_russian_flux_removed": 98.39313583463336,
+      "percent_removed_flux_outside_russia": 0.09325532052271268
+    }
+  ]
+}

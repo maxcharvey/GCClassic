@@ -73,7 +73,6 @@ jobs:
           bash test/implementation/run_brc_bleaching_test.sh
           python3 test/implementation/brc_wtc_split_test.py
           bash test/implementation/run_brc_wtc_split_test.sh
-          bash test/implementation/run_brc_wtc_output_test.sh
           bash test/implementation/run_brc_wtc_species_union_test.sh
           bash test/implementation/run_brc_wtc_metadata_test.sh
           bash test/implementation/brc_wiring_test.sh

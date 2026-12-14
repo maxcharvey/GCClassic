@@ -13,7 +13,7 @@ REFERENCE = "GFED_GFAS_REFERENCE"
 
 
 def configure(hemco, extdata):
-    for name in ("FINNv25", "QFED2", "GFED4_CLIMATOLOGY"):
+    for name in ("FINN", "FINNv25", "QFED2", "BB4MIPS", "GFED4_CLIMATOLOGY"):
         if re.search(rf"^\s*-->\s*{name}\s*:\s*true\b", hemco, re.M | re.I):
             raise ValueError(f"Disable {name} before configuring the GFED-only case")
     for number, name in ((112, "GFAS"), (165, "FINNv25_Inject")):
@@ -73,6 +73,8 @@ def main():
     try:
         if hemco.is_symlink() or extdata.is_symlink():
             raise ValueError("Use run-local configuration files")
+        if (args.run_dir / "CAP.rc").exists() and not extdata.is_file():
+            raise ValueError("GCHP cases require a run-local ExtData.rc")
         if not (args.run_dir / "GFAS").is_dir():
             raise ValueError("Link the prepared GFAS profile root as GFAS in the run directory")
         old_hemco = hemco.read_text()

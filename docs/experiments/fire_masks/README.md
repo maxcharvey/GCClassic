@@ -52,3 +52,36 @@ global grid. Use the preset as the NetCDF schema. Provide `FINN_FIRE_KEEP` as a
 dimensionless `(time, lat, lon)` field with one static time slice at
 2019-01-01 00:00 and finite weights from 0 to 1. Zero removes a cell's FINN
 emissions, one retains them, and intermediate values scale them proportionally.
+
+## One masked inventory for Classic and GCHP
+
+Use `stage_fire_mask.py` to prepare native-grid inputs once and point both run
+directories at the resulting inventory. Both drivers will read identical
+masked files. The original inventory and the GFAS profile input are preserved.
+This is useful for matched driver comparisons because the mask is applied
+before each driver regrids the emissions.
+
+For FINN, stage the full set of species needed by the run. Keep the original
+filenames and year layout. The destination must be new.
+
+```bash
+python scripts/stage_fire_mask.py /path/to/masked-finn/2019 \
+    /path/to/native-finn/2019/*.nc \
+    --mask /path/to/native-grid-keep.nc --dates 20190607 20190906
+```
+
+Create the parent directory first. Point the run-local `FINN` path (or the
+configured input root) to `/path/to/masked-finn` in each case. Keep the same
+time-cycle flags, file prefixes and injection profile settings as the parent
+case. Include any startup or interpolation days the run needs within the
+inclusive window. Files keep their full time axis, and days outside the
+window retain the original input values. Omit `--dates` to apply the mask to
+every record.
+
+The custom multiplier has the exact native latitude and longitude coordinates
+and a `FINN_FIRE_KEEP` field with values between zero and one. The helper can
+also build the original Siberian region directly on the inventory grid with
+`--siberia-boundary /path/to/ne_50m_admin_0_countries.geojson`. It automatically
+selects FINN fire fields. For another inventory, explicitly name unpacked
+floating-point `(time, lat, lon)` source variables using `--variable`. That flag
+does not reconfigure the inventory or validate the model's vertical injection.

@@ -15,7 +15,7 @@ HEMCO = """    --> QFED2 : false
 
 class GFEDGFASSetupTest(unittest.TestCase):
     def test_classic_and_gchp(self):
-        for extdata in (None, "# Existing MAPL exports\n"):
+        for extdata in (None, "PrimaryExports%%\n# Existing MAPL exports\n%%\nDerivedExports%%\n%%\n"):
             with self.subTest(extdata=extdata):
                 result = configure(HEMCO, extdata)
                 self.assertEqual(result, configure(*result))
@@ -23,7 +23,8 @@ class GFEDGFASSetupTest(unittest.TestCase):
                 self.assertIn("111 GFED_GFAS_REFERENCE", result[0])
                 self.assertIn("112     GFAS : off", result[0])
                 if extdata is not None:
-                    self.assertIn("GFED_GFAS_REFERENCE kg/m2/s", result[1])
+                    self.assertLess(result[1].index("GFED_GFAS_REFERENCE kg/m2/s"),
+                                    result[1].index("\n%%"))
 
     def test_refuse_multiple_inventories_and_fixed_injection(self):
         for conflicting in (

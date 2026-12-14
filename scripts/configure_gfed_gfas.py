@@ -43,11 +43,17 @@ def configure(hemco, extdata):
     if extdata is not None:
         mapping = (f"{REFERENCE} kg/m2/s N Y F%y4-%m2-%d2T00:00:00 none none "
                    "cofire_3d ./GFAS/%y4/%m2/GFAS-smoke-%y4%m2%d2.nc")
-        rows = re.findall(rf"^\s*{REFERENCE}\s[^\r\n]+", extdata, re.M)
-        if rows and [entry.strip() for entry in rows] != [mapping]:
-            raise ValueError("Existing ExtData GFED profile mapping differs")
-        if not rows:
-            extdata = extdata.rstrip() + "\n\n" + mapping + "\n"
+        section = re.search(r"^PrimaryExports%%[ \t]*\n(.*?)^%%[ \t]*$", extdata, re.M | re.S)
+        if section is None:
+            raise ValueError("Cannot locate the GCHP ExtData PrimaryExports table")
+        rows = list(re.finditer(rf"^[ \t]*{REFERENCE}\s[^\r\n]+", extdata, re.M))
+        if rows:
+            if (len(rows) != 1 or rows[0][0].strip() != mapping
+                    or not section.start(1) <= rows[0].start() < section.end(1)):
+                raise ValueError("Existing ExtData GFED profile mapping differs or is outside PrimaryExports")
+        else:
+            end = section.end(1)
+            extdata = extdata[:end] + mapping + "\n" + extdata[end:]
     return hemco, extdata
 
 

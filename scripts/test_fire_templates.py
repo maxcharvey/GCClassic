@@ -108,7 +108,7 @@ class FireTemplateTests(unittest.TestCase):
                                         ("QFED2", "QFED2_BRC_HARMONIZED_SENSITIVITY")):
                 for enabled in (False, True):
                     for injection in ((False, True) if inventory == "FINNv25" else (False,)):
-                        opts = {selector: enabled, "FINNv25_Inject": injection}
+                        opts = {selector: enabled, "FINNv25_Inject": injection, "QFED2_GFAS_PROFILE": False}
                         rows = selected_block(text, inventory, opts)
                         live = [r for r in rows if r[2] != "0"]
                         target = lambda row: row[1][5:-3] if row[0] == "112" else row[8]
